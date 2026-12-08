@@ -46,9 +46,9 @@ ARG LDFLAGS="-Wl,-z,relro,-z,now"
 # bump: ffmpeg after ./hashupdate Dockerfile FFMPEG $LATEST
 # bump: ffmpeg link "Changelog" https://github.com/FFmpeg/FFmpeg/blob/n$LATEST/Changelog
 # bump: ffmpeg link "Source diff $CURRENT..$LATEST" https://github.com/FFmpeg/FFmpeg/compare/n$CURRENT..n$LATEST
-ARG FFMPEG_VERSION=7.1.5
+ARG FFMPEG_VERSION=7.1.6
 ARG FFMPEG_URL="https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.bz2"
-ARG FFMPEG_SHA256=16d0e2b20c61f6fbe6381f9d4c1c74fa6946f09e931203479f94233bd83aab19
+ARG FFMPEG_SHA256=d4340ecbcfe053af1f08bd66877024e03cb5a0c27a6e62d91647bc70c9a80426
 # sed changes --toolchain=hardened -pie to -static-pie
 RUN echo "---- COMPILE FFMPEG ----" && \
     curl -fSL --retry 3 --retry-delay 2 -o /tmp/ffmpeg.tar.bz2 "$FFMPEG_URL" && \
