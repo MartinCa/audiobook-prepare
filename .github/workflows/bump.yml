@@ -40,3 +40,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
+
+      # wader/bump has no assignee option, so assign its PRs here, like the
+      # `assignees` setting does for Renovate. Only unassigned PRs are touched,
+      # so a manual reassignment sticks.
+      - name: Assign bump PRs to the repo owner
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.repository }}
+          ASSIGNEE: ${{ github.repository_owner }}
+        run: |
+          gh api --paginate "repos/${REPO}/pulls?state=open&per_page=100" \
+            --jq '.[] | select((.head.ref | startswith("bump-")) and (.assignees | length == 0)) | .number' |
+            while read -r number; do
+              gh api --method POST "repos/${REPO}/issues/${number}/assignees" \
+                -f "assignees[]=${ASSIGNEE}" --silent
+              echo "Assigned #${number} to ${ASSIGNEE}"
+            done
