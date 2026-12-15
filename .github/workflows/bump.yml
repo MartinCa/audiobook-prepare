@@ -36,7 +36,7 @@ jobs:
         run: git config --global url."https://x-access-token:${APP_TOKEN}@github.com/".insteadOf "https://github.com/"
 
       - name: Bump versions
-        uses: wader/bump/action@45459aec6c3f4435231e91c88eaf888cfa54de37 # master
+        uses: wader/bump/action@bea91df03f2c43fa69020170fc9e21f1cd045099 # master
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
